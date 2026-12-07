@@ -1,8 +1,21 @@
-﻿import Link from "next/link";
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 export default function Home() {
+  const router = useRouter();
+  useEffect(() => {
+    const token = localStorage.getItem("learnweave_token") || sessionStorage.getItem("learnweave_token");
+    if (token) {
+      router.replace("/home-dashboard");
+      return;
+    }
+  }, [router]);
+
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#080b19] px-5 py-12 text-white sm:px-8">
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#101812] px-5 py-12 text-white sm:px-8">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -left-40 -top-40 h-96 w-96 rounded-full bg-amber-700/20 blur-3xl"
@@ -12,7 +25,7 @@ export default function Home() {
         className="pointer-events-none absolute -bottom-48 -right-32 h-[28rem] w-[28rem] rounded-full bg-teal-600/20 blur-3xl"
       />
 
-      <section className="relative w-full max-w-xl overflow-hidden rounded-[2rem] border border-white/10 bg-[#11172a]/95 p-7 text-center shadow-2xl shadow-black/30 backdrop-blur-xl sm:p-12">
+      <section className="relative w-full max-w-xl overflow-hidden rounded-[2rem] border border-white/10 bg-[#19231c]/95 p-7 text-center shadow-2xl shadow-black/30 backdrop-blur-xl sm:p-12">
         <div className="mx-auto mb-7 grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-amber-500 to-teal-600 text-3xl font-bold text-white shadow-lg shadow-amber-900/40 ring-1 ring-white/20">
           L
         </div>

@@ -60,10 +60,10 @@ const initialCourses: Course[] = [
 ];
 
 const navigation = [
-  { label: "Dashboard", href: "/", icon: "⌂" },
+  { label: "Dashboard", href: "/home-dashboard", icon: "⌂" },
   { label: "My Documents", href: "/documents", icon: "▤" },
   { label: "My Learning", href: "/learning", icon: "▣" },
-  { label: "AI Tutor", href: "/tutor", icon: "✧" },
+  { label: "AI Tutor", href: "/documents#ai-tutor", icon: "✧" },
   { label: "Assessments", href: "/assessments", icon: "⌁" },
 ];
 
@@ -141,7 +141,7 @@ export default function LearningPage() {
     <div className="min-h-screen bg-[#f2f7f1] text-slate-800">
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex min-h-[76px] max-w-[1440px] items-center justify-between gap-5 px-4 sm:px-6 lg:px-10">
-          <Link href="/" className="flex shrink-0 items-center gap-3">
+          <Link href="/home-dashboard" className="flex shrink-0 items-center gap-3">
             <span className="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-amber-600 to-teal-600 text-xl text-white shadow-lg shadow-amber-200">
               ✦
             </span>

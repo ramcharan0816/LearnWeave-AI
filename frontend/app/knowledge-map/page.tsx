@@ -179,7 +179,7 @@ export default function KnowledgeMapPage() {
 
         <div className="mt-8">
           <Link
-            href="/"
+            href="/home-dashboard"
             className="text-sm font-medium text-teal-600 hover:text-teal-700"
           >
             ← Back to Study Assistant

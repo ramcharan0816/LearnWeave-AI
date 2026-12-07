@@ -30,7 +30,7 @@ export default function ProfilePage() {
         sessionStorage.getItem("learnweave_token");
 
       if (!token) {
-        router.replace("/signin");
+        router.replace(`/signin?next=${encodeURIComponent("/profile")}`);
         return;
       }
 
@@ -47,7 +47,7 @@ export default function ProfilePage() {
           localStorage.removeItem("learnweave_student");
           sessionStorage.removeItem("learnweave_token");
           sessionStorage.removeItem("learnweave_student");
-          router.replace("/signin");
+          router.replace(`/signin?next=${encodeURIComponent("/profile")}`);
           return;
         }
 
@@ -108,8 +108,8 @@ export default function ProfilePage() {
     return (
       <main className="flex min-h-screen items-center justify-center bg-[#f2f7f1]">
         <div className="text-center">
-          <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-emerald-200 border-t-emerald-700" />
-          <p className="mt-4 text-sm text-gray-600">
+          <div className="mx-auto h-10 w-10 status-loading-spinner animate-spin rounded-full border-4 border-emerald-200 border-t-emerald-700" />
+          <p className="status-loading mt-4 text-sm">
             Loading your profile...
           </p>
         </div>
@@ -149,18 +149,18 @@ export default function ProfilePage() {
     <main className="min-h-screen bg-[#f2f7f1] text-gray-900">
       <header className="sticky top-0 z-10 border-b border-emerald-100 bg-white/90 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
-          <Link href="/" className="text-xl font-extrabold tracking-tight">
+            <Link href="/home-dashboard" className="text-xl font-extrabold tracking-tight">
             LearnWeave <span className="text-emerald-700">AI</span>
           </Link>
 
           <nav className="hidden items-center gap-6 text-sm font-medium text-gray-600 md:flex">
-            <Link href="/" className="hover:text-emerald-700">
+            <Link href="/home-dashboard" className="hover:text-emerald-700">
               Dashboard
             </Link>
             <Link href="/learning" className="hover:text-emerald-700">
               My Learning
             </Link>
-            <Link href="/tutor" className="hover:text-emerald-700">
+            <Link href="/documents#ai-tutor" className="hover:text-emerald-700">
               AI Tutor
             </Link>
             <Link href="/knowledge-map" className="hover:text-emerald-700">
@@ -300,7 +300,7 @@ export default function ProfilePage() {
                 </Link>
 
                 <Link
-                  href="/tutor"
+                  href="/documents#ai-tutor"
                   className="rounded-2xl border border-emerald-100 p-4 transition hover:border-emerald-300 hover:bg-emerald-50"
                 >
                   <span className="text-2xl">✨</span>

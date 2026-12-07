@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { FormEvent, useState } from "react";
 import Link from "next/link";
@@ -51,7 +51,7 @@ export default function ForgotPasswordPage() {
   const [success, setSuccess] = useState("");
 
   const inputClass =
-    "w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-violet-500 focus:ring-4 focus:ring-violet-100";
+    "w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100";
 
   async function handleRequestOTP(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -184,24 +184,24 @@ export default function ForgotPasswordPage() {
   const stepNumber = stage === "email" ? 1 : stage === "otp" ? 2 : 3;
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#f7f5ff] px-4 py-10 sm:px-6">
-      <div className="pointer-events-none absolute -left-28 -top-28 h-80 w-80 rounded-full bg-violet-300/30 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-32 -right-20 h-96 w-96 rounded-full bg-indigo-300/30 blur-3xl" />
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#fafaf6] px-4 py-10 sm:px-6">
+      <div className="pointer-events-none absolute -left-28 -top-28 h-80 w-80 rounded-full bg-emerald-300/30 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-32 -right-20 h-96 w-96 rounded-full bg-teal-300/30 blur-3xl" />
 
       <div className="relative grid w-full max-w-5xl overflow-hidden rounded-[30px] border border-white/70 bg-white shadow-[0_30px_100px_-35px_rgba(76,29,149,0.3)] md:min-h-[650px] md:grid-cols-[0.9fr_1.1fr]">
-        <aside className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-violet-700 via-purple-700 to-indigo-950 p-10 text-white md:flex lg:p-12">
+        <aside className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-emerald-700 via-teal-700 to-teal-950 p-10 text-white md:flex lg:p-12">
           <div className="absolute -right-20 top-28 h-64 w-64 rounded-full border border-white/10" />
           <div className="absolute -right-10 top-40 h-44 w-44 rounded-full border border-white/10" />
 
           <Link href="/" className="relative text-2xl font-extrabold tracking-tight">
-            LearnWeave <span className="text-violet-200">AI</span>
+            LearnWeave <span className="text-emerald-200">AI</span>
           </Link>
 
           <div className="relative">
             <div className="mb-7 grid h-16 w-16 place-items-center rounded-2xl border border-white/20 bg-white/10 text-3xl shadow-lg backdrop-blur">
               ✦
             </div>
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-violet-200">
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-emerald-200">
               Account recovery
             </p>
             <h1 className="mt-4 text-4xl font-extrabold leading-tight tracking-tight lg:text-5xl">
@@ -209,7 +209,7 @@ export default function ForgotPasswordPage() {
               <br />
               begins here.
             </h1>
-            <p className="mt-5 max-w-sm text-sm leading-7 text-violet-100/90">
+            <p className="mt-5 max-w-sm text-sm leading-7 text-emerald-100/90">
               Recover access securely and get back to your learning journey.
               Your next idea is only a step away.
             </p>
@@ -220,14 +220,14 @@ export default function ForgotPasswordPage() {
               </div>
               <div>
                 <p className="text-sm font-semibold">Secure recovery</p>
-                <p className="mt-1 text-xs text-violet-200">
+                <p className="mt-1 text-xs text-emerald-200">
                   Email verification required
                 </p>
               </div>
             </div>
           </div>
 
-          <p className="relative text-xs text-violet-200">
+          <p className="relative text-xs text-emerald-200">
             Learn smarter. Grow further.
           </p>
         </aside>
@@ -235,13 +235,13 @@ export default function ForgotPasswordPage() {
         <section className="px-6 py-9 sm:px-10 sm:py-12 lg:px-14">
           <Link
             href="/"
-            className="text-xl font-extrabold tracking-tight text-violet-700 md:hidden"
+            className="text-xl font-extrabold tracking-tight text-emerald-700 md:hidden"
           >
-            LearnWeave <span className="text-indigo-600">AI</span>
+            LearnWeave <span className="text-teal-600">AI</span>
           </Link>
 
           <div className="mt-7 md:mt-1">
-            <div className="inline-flex items-center rounded-full border border-violet-100 bg-violet-50 px-3 py-1.5 text-xs font-bold text-violet-700">
+            <div className="inline-flex items-center rounded-full border border-emerald-100 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-700">
               STEP {stepNumber} OF 3
             </div>
 
@@ -267,7 +267,7 @@ export default function ForgotPasswordPage() {
               <div
                 key={step}
                 className={`h-1.5 flex-1 rounded-full transition ${
-                  step <= stepNumber ? "bg-violet-600" : "bg-slate-100"
+                  step <= stepNumber ? "bg-emerald-600" : "bg-slate-100"
                 }`}
               />
             ))}
@@ -295,7 +295,7 @@ export default function ForgotPasswordPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-violet-700 to-indigo-700 px-4 py-3.5 text-sm font-bold text-white shadow-lg shadow-violet-200 transition hover:-translate-y-0.5 hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-violet-200 disabled:cursor-not-allowed disabled:opacity-60"
+                className="flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-emerald-700 to-teal-700 px-4 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-200 transition hover:-translate-y-0.5 hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-emerald-200 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {loading ? "Sending request..." : "Send reset code"}
               </button>
@@ -329,7 +329,7 @@ export default function ForgotPasswordPage() {
               <button
                 type="submit"
                 disabled={loading || otp.length !== 6}
-                className="flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-violet-700 to-indigo-700 px-4 py-3.5 text-sm font-bold text-white shadow-lg shadow-violet-200 transition hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-violet-200 disabled:cursor-not-allowed disabled:opacity-60"
+                className="flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-emerald-700 to-teal-700 px-4 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-200 transition hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-emerald-200 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {loading ? "Verifying..." : "Verify code"}
               </button>
@@ -343,7 +343,7 @@ export default function ForgotPasswordPage() {
                   setError("");
                   setSuccess("");
                 }}
-                className="w-full text-sm font-semibold text-violet-700 hover:text-violet-900"
+                className="w-full text-sm font-semibold text-emerald-700 hover:text-emerald-900"
               >
                 Use a different email or request another code
               </button>
@@ -393,7 +393,7 @@ export default function ForgotPasswordPage() {
                   type="checkbox"
                   checked={showPassword}
                   onChange={(event) => setShowPassword(event.target.checked)}
-                  className="h-4 w-4 accent-violet-700"
+                  className="h-4 w-4 accent-emerald-700"
                 />
                 Show passwords
               </label>
@@ -401,7 +401,7 @@ export default function ForgotPasswordPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-violet-700 to-indigo-700 px-4 py-3.5 text-sm font-bold text-white shadow-lg shadow-violet-200 transition hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-violet-200 disabled:cursor-not-allowed disabled:opacity-60"
+                className="flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-emerald-700 to-teal-700 px-4 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-200 transition hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-emerald-200 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {loading ? "Updating password..." : "Reset password"}
               </button>
@@ -423,7 +423,7 @@ export default function ForgotPasswordPage() {
           <div className="mt-8 border-t border-slate-100 pt-6 text-center">
             <Link
               href="/signin"
-              className="text-sm font-semibold text-violet-700 transition hover:text-violet-900"
+              className="text-sm font-semibold text-emerald-700 transition hover:text-emerald-900"
             >
               ← Back to sign in
             </Link>

@@ -1,7 +1,7 @@
 ﻿
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -16,7 +16,17 @@ export default function SignInPage() {
   const [rememberMe, setRememberMe] = useState(true);
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [wakingServer, setWakingServer] = useState(false);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    // Wake a sleeping API while the learner is entering their credentials.
+    const controller = new AbortController();
+    fetch(`${API_URL}/health`, { signal: controller.signal }).catch(() => {
+      // Sign-in will show a useful error if the API remains unavailable.
+    });
+    return () => controller.abort();
+  }, []);
 
   async function handleSignIn(
     event: React.FormEvent<HTMLFormElement>
@@ -24,6 +34,8 @@ export default function SignInPage() {
     event.preventDefault();
     setError("");
     setLoading(true);
+    setWakingServer(false);
+    const waitingMessage = window.setTimeout(() => setWakingServer(true), 2500);
 
     try {
       const response = await fetch(
@@ -67,7 +79,11 @@ export default function SignInPage() {
       otherStorage.removeItem("learnweave_token");
       otherStorage.removeItem("learnweave_student");
 
-      router.replace("/home-dashboard");
+      const nextPath = new URLSearchParams(window.location.search).get("next");
+      const safeNextPath = nextPath?.startsWith("/") && !nextPath.startsWith("//")
+        ? nextPath
+        : "/home-dashboard";
+      router.replace(safeNextPath);
     } catch (err) {
       setError(
         err instanceof Error
@@ -75,7 +91,9 @@ export default function SignInPage() {
           : "Unable to connect to LearnWeave AI. Please try again."
       );
     } finally {
+      window.clearTimeout(waitingMessage);
       setLoading(false);
+      setWakingServer(false);
     }
   }
 
@@ -209,7 +227,7 @@ export default function SignInPage() {
             {error && (
               <p
                 role="alert"
-                className="rounded-xl border border-[#e7c9bd] bg-[#fff5f0] px-4 py-3 text-sm leading-6 text-[#9c4937]"
+                className="status-error rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-6"
               >
                 {error}
               </p>
@@ -220,8 +238,13 @@ export default function SignInPage() {
               disabled={loading}
               className="group flex w-full items-center justify-center gap-3 rounded-xl bg-[#1d4939] px-4 py-3.5 text-sm font-bold text-white shadow-[0_8px_20px_-10px_rgba(23,59,50,0.7)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#173b32] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#789b77] disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {loading ? "Opening your workspace…" : <>Continue to your workspace <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span></>}
+              {loading ? (wakingServer ? "Waking the learning service…" : "Opening your workspace…") : <>Continue to your workspace <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span></>}
             </button>
+            {loading && wakingServer && (
+              <p role="status" className="status-waking text-center text-xs leading-5">
+                The service may be starting after a quiet period. This usually takes up to a minute.
+              </p>
+            )}
           </form>
 
           <div className="mt-8 rounded-2xl border border-[#e7e4d9] bg-[#f8f7f0] p-4 sm:p-5">

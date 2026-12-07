@@ -14,11 +14,14 @@
   --color-brand-800: #92400e;
   --color-brand-900: #78350f;
 
-  --color-background: #080b19;
-  --color-foreground: #f8fafc;
-  --color-muted: #cbd5e1;
-  --color-border: #293047;
-  --color-surface: #11172a;
+  --color-background: #fafaf6;
+  --color-foreground: #23352b;
+  --color-muted: #6d786f;
+  --color-border: #e3e8df;
+  --color-surface: #ffffff;
+  --color-primary: #39745a;
+  --color-primary-hover: #2d624a;
+  --color-accent: #159783;
 
   --radius-card: 1.75rem;
   --radius-control: 0.875rem;
@@ -26,15 +29,41 @@
 
 :root {
   color-scheme: light;
-  --page-bg: #fbf8f1;
+  --page-bg: #fafaf6;
   --surface: #ffffff;
-  --text-primary: #29251f;
-  --text-secondary: #625d55;
-  --text-muted: #81796e;
-  --border: #e8e0d3;
-  --brand: #b45309;
-  --brand-hover: #92400e;
-  --focus-ring: rgba(217, 119, 6, 0.38);
+  --text-primary: #23352b;
+  --text-secondary: #59685e;
+  --text-muted: #78847b;
+  --border: #e3e8df;
+  --brand: #39745a;
+  --brand-hover: #2d624a;
+  --accent: #159783;
+  --focus-ring: rgba(57, 116, 90, 0.38);
+  --status-success: #22c55e;
+  --status-warning: #f59e0b;
+  --status-error: #ef4444;
+}
+
+html.dark {
+  color-scheme: dark;
+  --page-bg: #111713;
+  --surface: #19221c;
+  --text-primary: #e8efe9;
+  --text-secondary: #b0beb3;
+  --text-muted: #8d9c90;
+  --border: #303e34;
+  --brand: #8bc9a5;
+  --brand-hover: #a2d9b8;
+  --accent: #2dd4bf;
+  --focus-ring: rgba(139, 201, 165, 0.5);
+  --color-background: #111713;
+  --color-foreground: #e8efe9;
+  --color-muted: #8d9c90;
+  --color-border: #303e34;
+  --color-surface: #19221c;
+  --color-primary: #8bc9a5;
+  --color-primary-hover: #a2d9b8;
+  --color-accent: #2dd4bf;
 }
 
 * {
@@ -105,9 +134,43 @@ p {
 }
 
 ::selection {
-  background: #fde68a;
-  color: #422006;
+  background: #cce8d3;
+  color: #173b27;
 }
+
+html.dark ::selection { background: #2c5640; color: #f2fff5; }
+
+/* Keep legacy page palettes aligned with the shared, nature-led theme. */
+html.dark [class~="bg-white"],
+html.dark [class~="bg-slate-50"],
+html.dark [class~="bg-gray-50"],
+html.dark [class~="bg-[#f2f7f1]"],
+html.dark [class~="bg-[#f0eee4]"],
+html.dark [class~="bg-[#fbf8f1]"],
+html.dark [class~="bg-[#fffdf7]"],
+html.dark [class~="bg-[#fffefa]"] { background-color: var(--surface) !important; }
+
+html.dark [class~="text-slate-800"], html.dark [class~="text-gray-900"],
+html.dark [class~="text-gray-800"], html.dark [class~="text-[#1b3029]"],
+html.dark [class~="text-[#23352b]"] { color: var(--text-primary) !important; }
+html.dark [class~="text-slate-600"], html.dark [class~="text-slate-500"],
+html.dark [class~="text-gray-600"], html.dark [class~="text-gray-500"],
+html.dark [class~="text-[#6c7569]"], html.dark [class~="text-[#737a6e]"] { color: var(--text-secondary) !important; }
+html.dark [class~="border-slate-200"], html.dark [class~="border-gray-200"],
+html.dark [class~="border-emerald-100"], html.dark [class~="border-amber-100"],
+html.dark [class~="border-[#d8d8cc]"], html.dark [class~="border-[#e3e8df]"] { border-color: var(--border) !important; }
+
+.status-loading { color: var(--status-success); }
+.status-waking { color: var(--status-warning); }
+.status-error { color: var(--status-error); }
+
+html:not(.dark) .lw-dashboard { background-color: var(--page-bg); color: var(--text-primary); }
+html:not(.dark) .lw-dashboard header { background-color: rgb(255 255 255 / 94%); border-color: var(--border); }
+html:not(.dark) .lw-dashboard main [class~="bg-[#0c1913]"] { background-color: var(--surface); border-color: var(--border); }
+html:not(.dark) .lw-dashboard main [class~="bg-[#0c1913]"] h2,
+html:not(.dark) .lw-dashboard main [class~="bg-[#0c1913]"] h3,
+html:not(.dark) .lw-dashboard main [class~="bg-[#0c1913]"] p { color: var(--text-primary); }
+html:not(.dark) .lw-dashboard main [class~="bg-[#0c1913]"] p { color: var(--text-secondary); }
 
 :focus-visible {
   outline: 3px solid var(--focus-ring);
@@ -163,3 +226,14 @@ hr {
 @media (prefers-reduced-motion: reduce) {
   .lw-orbit, .lw-float { animation: none; }
 }
+
+.status-loading-spinner { border-top-color: var(--status-success) !important; }
+
+
+/* Legacy utility pages inherit the same neutral green surfaces and type. */
+html:not(.dark) [class~="bg-slate-50"], html:not(.dark) [class~="bg-[#f2f7f1]"], html:not(.dark) [class~="bg-[#fafaf6]"] { background-color: var(--page-bg); }
+html:not(.dark) [class~="text-slate-800"], html:not(.dark) [class~="text-gray-900"] { color: var(--text-primary); }
+html:not(.dark) [class~="text-slate-600"], html:not(.dark) [class~="text-slate-500"], html:not(.dark) [class~="text-gray-600"], html:not(.dark) [class~="text-gray-500"] { color: var(--text-secondary); }
+html:not(.dark) [class~="border-slate-200"], html:not(.dark) [class~="border-gray-200"] { border-color: var(--border); }
+html.dark [class~="min-h-screen"] { background-color: var(--page-bg) !important; color: var(--text-primary); }
+html.dark [class~="bg-white/90"], html.dark [class~="bg-white/95"] { background-color: rgb(25 34 28 / 94%) !important; }

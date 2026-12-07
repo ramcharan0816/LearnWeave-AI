@@ -14,10 +14,10 @@ type Source = {
 };
 
 const navItems = [
-  { label: "Dashboard", href: "/", icon: "⌂" },
+  { label: "Dashboard", href: "/home-dashboard", icon: "⌂" },
   { label: "My Documents", href: "/documents", icon: "▤" },
   { label: "My Learning", href: "/learning", icon: "▣" },
-  { label: "AI Tutor", href: "/tutor", icon: "✧" },
+  { label: "AI Tutor", href: "/documents#ai-tutor", icon: "✧" },
   { label: "Assessments", href: "/assessments", icon: "✓" },
 ];
 
@@ -128,7 +128,7 @@ export default function DocumentsPage() {
     <div className="min-h-screen bg-slate-50 text-slate-800">
       <div className="flex min-h-screen">
         <aside className="hidden w-64 shrink-0 flex-col border-r border-slate-200 bg-white p-5 md:flex">
-          <Link href="/" className="mb-9 flex items-center gap-3">
+          <Link href="/home-dashboard" className="mb-9 flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-600 text-xl font-bold text-white shadow-lg">
               L
             </div>
@@ -186,7 +186,7 @@ export default function DocumentsPage() {
           <header className="sticky top-0 z-20 flex min-h-16 items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 sm:px-8">
             <div className="flex items-center gap-3">
               <Link
-                href="/"
+                href="/home-dashboard"
                 aria-label="Go to dashboard"
                 className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 font-bold text-white md:hidden"
               >
@@ -202,7 +202,7 @@ export default function DocumentsPage() {
 
             <div className="flex items-center gap-2">
               <Link
-                href="/"
+                href="/home-dashboard"
                 className="hidden rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-emerald-200 hover:bg-emerald-50 sm:inline-flex"
               >
                 ← Dashboard
@@ -409,7 +409,7 @@ export default function DocumentsPage() {
 
                   {asking && (
                     <div className="m-auto py-8 text-center">
-                      <div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-4 border-emerald-100 border-t-emerald-600" />
+                      <div className="status-loading-spinner mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-4 border-emerald-100 border-t-emerald-600" />
                       <p className="text-sm font-medium text-slate-600">
                         Finding information and generating your answer...
                       </p>
