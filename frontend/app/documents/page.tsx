@@ -1,6 +1,8 @@
 "use client";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { clearSession } from "../../components/auth";
 
 const API_URL =
   process.env.NEXT_PUBLIC_API_URL || "https://learnweave-ai.onrender.com";
@@ -19,9 +21,18 @@ const navItems = [
   { label: "My Learning", href: "/learning", icon: "▣" },
   { label: "AI Tutor", href: "/documents#ai-tutor", icon: "✧" },
   { label: "Assessments", href: "/assessments", icon: "✓" },
+  { label: "Knowledge Map", href: "/knowledge-map", icon: "◎" },
+  { label: "Profile", href: "/profile", icon: "☺" },
 ];
 
 export default function DocumentsPage() {
+  const router = useRouter();
+
+  function signOut() {
+    clearSession();
+    router.replace("/signin");
+  }
+
   const [file, setFile] = useState<File | null>(null);
   const [uploading, setUploading] = useState(false);
   const [uploaded, setUploaded] = useState(false);
@@ -171,6 +182,14 @@ export default function DocumentsPage() {
             })}
           </nav>
 
+          <button
+            type="button"
+            onClick={signOut}
+            className="mb-4 mt-6 rounded-xl border border-red-200 px-3 py-2.5 text-sm font-semibold text-red-600 transition hover:bg-red-50"
+          >
+            Sign out
+          </button>
+
           <div className="mt-auto rounded-2xl bg-emerald-50 p-4">
             <div className="mb-2 text-sm font-semibold text-emerald-900">
               Your AI study space
@@ -243,6 +262,13 @@ export default function DocumentsPage() {
                     {item.label}
                   </Link>
                 ))}
+                <button
+                  type="button"
+                  onClick={signOut}
+                  className="rounded-xl border border-red-200 px-3 py-3 text-left text-sm font-medium text-red-600 hover:bg-red-50"
+                >
+                  Sign out
+                </button>
               </div>
             </nav>
           )}

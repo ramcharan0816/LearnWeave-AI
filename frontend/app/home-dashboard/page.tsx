@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { clearSession } from "../../components/auth";
 
 type Student = { name?: string; full_name?: string; email?: string };
 
@@ -21,8 +23,14 @@ function Icon({ name, size = 21 }: { name: string; size?: number }) {
 }
 
 export default function Home() {
+  const router = useRouter();
   const [name, setName] = useState("Learner");
   const [mobileMenu, setMobileMenu] = useState(false);
+
+  function signOut() {
+    clearSession();
+    router.replace("/signin");
+  }
 
   useEffect(() => {
     try {
@@ -48,6 +56,7 @@ export default function Home() {
     { label: "Learning", href: "/learning", icon: "book" },
     { label: "AI Tutor", href: "/documents#ai-tutor", icon: "sparkles" },
     { label: "Assessments", href: "/assessments", icon: "chart" },
+    { label: "Knowledge Map", href: "/knowledge-map", icon: "chart" },
   ];
   const actions = [
     { title: "Your library", eyebrow: "01 / ORGANIZE", description: "Keep the PDFs and study material you rely on close at hand.", icon: "file", tone: "lime", href: "/documents", linkText: "Open documents" },
@@ -71,10 +80,11 @@ export default function Home() {
           <div className="flex items-center gap-3">
             <div className="hidden text-right sm:block"><p className="text-sm font-semibold text-white">{name}</p><p className="text-[11px] text-[#82978b]">Your learning space</p></div>
             <Link href="/profile" title="My profile" aria-label="Open profile" className="flex h-10 w-10 items-center justify-center rounded-full border border-[#c5ff58]/30 bg-[#c5ff58]/10 text-sm font-bold text-[#d9ff9a] transition hover:bg-[#c5ff58]/20">{initials || <Icon name="user" size={18} />}</Link>
+            <button type="button" onClick={signOut} className="hidden rounded-full border border-white/15 px-4 py-2 text-[13px] font-medium text-[#dce7dc] transition hover:bg-white/[0.08] sm:inline-flex">Sign out</button>
             <button type="button" onClick={() => setMobileMenu((open) => !open)} aria-label="Toggle navigation" aria-expanded={mobileMenu} className="rounded-full border border-white/10 px-3 py-2 text-[#dce7dc] xl:hidden">{mobileMenu ? "✕" : "☰"}</button>
           </div>
         </div>
-        {mobileMenu && <nav className="border-t border-white/10 bg-[#0b1712] p-3 xl:hidden" aria-label="Mobile navigation"><div className="grid gap-1 sm:grid-cols-2">{navItems.map((item) => <Link key={item.label} href={item.href} onClick={() => setMobileMenu(false)} className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#a8b8ad] transition hover:bg-white/[0.06] hover:text-[#c5ff58]"><Icon name={item.icon} size={18} />{item.label}</Link>)}</div></nav>}
+        {mobileMenu && <nav className="border-t border-white/10 bg-[#0b1712] p-3 xl:hidden" aria-label="Mobile navigation"><div className="grid gap-1 sm:grid-cols-2">{navItems.map((item) => <Link key={item.label} href={item.href} onClick={() => setMobileMenu(false)} className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#a8b8ad] transition hover:bg-white/[0.06] hover:text-[#c5ff58]"><Icon name={item.icon} size={18} />{item.label}</Link>)}<button type="button" onClick={signOut} className="flex items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-medium text-[#f2a58a] transition hover:bg-white/[0.06]">Sign out</button></div></nav>}
       </header>
 
       <main className="relative mx-auto max-w-[1480px] px-4 pb-12 pt-8 sm:px-7 sm:pt-12 lg:px-10">

@@ -157,6 +157,9 @@ export default function ProfilePage() {
             <Link href="/home-dashboard" className="hover:text-emerald-700">
               Dashboard
             </Link>
+            <Link href="/documents" className="hover:text-emerald-700">
+              My Documents
+            </Link>
             <Link href="/learning" className="hover:text-emerald-700">
               My Learning
             </Link>

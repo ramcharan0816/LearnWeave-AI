@@ -2,7 +2,9 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
+import { clearSession, getStoredStudentName } from "../../components/auth";
 
 type Course = {
   id: number;
@@ -65,6 +67,7 @@ const navigation = [
   { label: "My Learning", href: "/learning", icon: "▣" },
   { label: "AI Tutor", href: "/documents#ai-tutor", icon: "✧" },
   { label: "Assessments", href: "/assessments", icon: "⌁" },
+  { label: "Knowledge Map", href: "/knowledge-map", icon: "◎" },
 ];
 
 const learningInterests = ["Machine Learning", "Python", "Data Science", "Web Development", "Mathematics", "Biology"];
@@ -75,6 +78,30 @@ export default function LearningPage() {
   const [filter, setFilter] = useState("All");
   const [notice, setNotice] = useState("");
   const [interests, setInterests] = useState<string[]>([]);
+  const router = useRouter();
+  const [studentName, setStudentName] = useState("Student");
+
+  useEffect(() => {
+    const stored = getStoredStudentName();
+    if (stored) {
+      // Account details are only readable after browser hydration.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setStudentName(stored);
+    }
+  }, []);
+
+  function signOut() {
+    clearSession();
+    router.replace("/signin");
+  }
+
+  const studentInitials =
+    studentName
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((part) => part[0])
+      .join("")
+      .toUpperCase() || "LW";
 
   useEffect(() => {
     try {
@@ -177,12 +204,24 @@ export default function LearningPage() {
 
           <div className="flex items-center gap-3">
             <div className="hidden text-right sm:block">
-              <p className="text-sm font-bold">Ram Charan</p>
+              <p className="text-sm font-bold">{studentName}</p>
               <p className="text-xs text-slate-400">Student account</p>
             </div>
-            <div className="grid h-10 w-10 place-items-center rounded-full border-2 border-amber-200 bg-amber-100 text-sm font-extrabold text-amber-700">
-              RC
-            </div>
+            <Link
+              href="/profile"
+              title="My profile"
+              aria-label="Open profile"
+              className="grid h-10 w-10 place-items-center rounded-full border-2 border-amber-200 bg-amber-100 text-sm font-extrabold text-amber-700 transition hover:bg-amber-200"
+            >
+              {studentInitials}
+            </Link>
+            <button
+              type="button"
+              onClick={signOut}
+              className="hidden rounded-xl border border-red-200 px-3 py-2 text-sm font-semibold text-red-600 transition hover:bg-red-50 sm:inline-flex"
+            >
+              Sign out
+            </button>
           </div>
         </div>
 
@@ -200,6 +239,19 @@ export default function LearningPage() {
               {item.label}
             </Link>
           ))}
+          <Link
+            href="/profile"
+            className="shrink-0 rounded-lg px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100"
+          >
+            Profile
+          </Link>
+          <button
+            type="button"
+            onClick={signOut}
+            className="shrink-0 rounded-lg px-3 py-2 text-xs font-semibold text-red-600 hover:bg-red-50"
+          >
+            Sign out
+          </button>
         </nav>
       </header>
 
