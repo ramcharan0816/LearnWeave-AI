@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AppNav from "../../components/AppNav";
 
 const topics = [
   {
@@ -31,6 +32,7 @@ const topics = [
 export default function KnowledgeMapPage() {
   return (
     <main className="min-h-screen bg-[#f2f7f1] text-slate-800">
+      <AppNav />
       <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
 
         <div className="mb-8">
@@ -182,7 +184,7 @@ export default function KnowledgeMapPage() {
             href="/home-dashboard"
             className="text-sm font-medium text-teal-600 hover:text-teal-700"
           >
-            ← Back to Study Assistant
+            ← Back to dashboard
           </Link>
         </div>
 
